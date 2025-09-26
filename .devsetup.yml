@@ -1,0 +1,30 @@
+version: 1
+
+system:
+  packages:
+    - nodejs@20
+    - docker
+    - postgres-client
+
+dotfiles:
+  repo: "git@github.com:DK2601/dotfiles.git"
+  symlinks:
+    - source: ".zshrc"
+      target: "~/.zshrc"
+
+secrets:
+  age:
+    key: "~/.config/age/keys.txt"
+    files:
+      - path: "secrets.env.age"
+        dest: ".env"
+
+ide:
+  vscode:
+    extensions:
+      - ms-python.python
+      - dbaeumer.vscode-eslint
+      - ms-azuretools.vscode-docker      
+    settings:
+      "editor.formatOnSave": true
+
